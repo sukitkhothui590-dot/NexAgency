@@ -1,0 +1,272 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== NexAgency Design Tokens ========== */
+
+/* Shared (App + Marketing) */
+:root {
+  --color-accent: #0d9488;
+  --color-accent-hover: #0f766e;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+  --color-status-todo: #64748b;
+  --color-status-doing: #3b82f6;
+  --color-status-review: #f59e0b;
+  --color-status-done: #10b981;
+  --color-status-overdue: #ef4444;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-out: cubic-bezier(0, 0, 0.2, 1);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* ===== Marketing (Landing) — โทนชัด ไม่กลมกลืน ===== */
+  /* พื้นหลังโซนมืด */
+  --color-mkt-dark: #0f0d23;
+  --color-mkt-dark-soft: #1a1735;
+  /* ข้อความบนพื้นมืด — ใช้ขาวเต็มๆ ให้ contrast สูง */
+  --color-mkt-on-dark: #ffffff;
+  --color-mkt-on-dark-muted: #a5b4fc;
+  /* พื้นหลังโซนสว่าง + ข้อความ + ขอบ กำหนดใน [data-theme="light"] / [data-theme="dark"] ด้านล่าง */
+  /* CTA / จุดเน้น */
+  --color-mkt-cta: #6366f1;
+  --color-mkt-cta-hover: #4f46e5;
+  --color-mkt-cta-bright: #818cf8;
+  /* ลิงก์ / ไฮไลต์บนพื้นมืด */
+  --color-mkt-accent-on-dark: #a5b4fc;
+
+  /* alias สำหรับ component ที่ใช้ชื่อเดิม */
+  --color-hero-bg: var(--color-mkt-dark);
+  --color-hero-bg-lighter: var(--color-mkt-dark-soft);
+  --color-cta-primary: var(--color-mkt-cta);
+  --color-cta-primary-hover: var(--color-mkt-cta-hover);
+}
+
+/* Light Mode (default) — App + Marketing (โหมดขาว) */
+:root,
+[data-theme="light"] {
+  --color-bg-main: #f8fafc;
+  --color-bg-elevated: #ffffff;
+  --color-bg-subtle: #f1f5f9;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-text-tertiary: #94a3b8;
+  --color-border: #e2e8f0;
+  --color-border-subtle: #f1f5f9;
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08);
+  /* Marketing: โหมดขาว — พื้นขาว ตัวหนังสือเข้ม */
+  --color-mkt-light: #ffffff;
+  --color-mkt-light-alt: #f8fafc;
+  --color-mkt-heading: #0f0a1e;
+  --color-mkt-body: #334155;
+  --color-mkt-caption: #64748b;
+  --color-mkt-border: #cbd5e1;
+  --color-mkt-border-strong: #94a3b8;
+  /* Navbar / Hero / Footer บนโหมดสว่าง — ม่วงเข้ม */
+  --color-mkt-dark: #0f0d23;
+  --color-mkt-dark-soft: #1a1735;
+  --color-mkt-on-dark: #ffffff;
+  --color-mkt-on-dark-muted: #a5b4fc;
+  --color-mkt-cta-bright: #818cf8;
+  --color-mkt-accent-on-dark: #a5b4fc;
+}
+
+/* Dark Mode — App + Marketing (โหมดม่วง/มืด) */
+[data-theme="dark"] {
+  --color-bg-main: #0f172a;
+  --color-bg-elevated: #1e293b;
+  --color-bg-subtle: #334155;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-tertiary: #64748b;
+  --color-border: #334155;
+  --color-border-subtle: #1e293b;
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  /* Marketing: โหมดม่วง — ทุกอย่างกลับสี */
+  --color-mkt-light: #1a1735;
+  --color-mkt-light-alt: #0f0d23;
+  --color-mkt-heading: #ffffff;
+  --color-mkt-body: #c4b5fd;
+  --color-mkt-caption: #a5b4fc;
+  --color-mkt-border: #3730a3;
+  --color-mkt-border-strong: #4f46e5;
+  /* Navbar / Hero / Footer บนโหมดมืด — ขาว/สว่าง */
+  --color-mkt-dark: #ffffff;
+  --color-mkt-dark-soft: #f1f0ff;
+  --color-mkt-on-dark: #0f0a1e;
+  --color-mkt-on-dark-muted: #4338ca;
+  --color-mkt-cta-bright: #4f46e5;
+  --color-mkt-accent-on-dark: #4338ca;
+}
+
+/* ===== Typography — ตัวอักษรชัด แยกระดับ ===== */
+:root {
+  --font-sans: var(--font-plus-jakarta), "Sarabun", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-plus-jakarta), "Sarabun", system-ui, sans-serif;
+  /* next/font sets --font-plus-jakarta on <html> */
+  /* ขนาด + น้ำหนัก */
+  --text-display: 3.75rem;   /* 60px - Hero ใหญ่ */
+  --text-h1: 2.25rem;       /* 36px */
+  --text-h2: 1.875rem;      /* 30px */
+  --text-h3: 1.25rem;       /* 20px */
+  --text-body: 1rem;        /* 16px */
+  --text-body-lg: 1.125rem; /* 18px */
+  --text-caption: 0.875rem; /* 14px */
+  --text-small: 0.75rem;    /* 12px */
+  --weight-heading: 700;
+  --weight-subheading: 600;
+  --weight-body: 500;
+  --weight-caption: 400;
+}
+
+/* แถบ Trusted by — วิ่งจากขวาไปซ้าย */
+@keyframes trusted-by-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ลูกเล่นปุ่ม CTA — shine วิ่งผ่านตอน hover */
+@keyframes btn-shine {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transform: translateX(-100%) skewX(-12deg);
+  transition: none;
+}
+.btn-shine:hover::after {
+  animation: btn-shine 0.7s ease-out;
+}
+
+/* Landing — CardSwap (รีวิวแบบการ์ดซ้อน) */
+.landing-card-swap-container {
+  position: relative;
+  margin: 0 auto;
+  perspective: 900px;
+  overflow: visible;
+}
+
+.landing-card-swap-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 18px;
+  border: 1px solid rgba(165, 180, 252, 0.22);
+  background: linear-gradient(135deg, #1e1b3a 0%, #1a1640 50%, #1e1b3a 100%);
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 18px 60px rgba(15, 23, 42, 0.7),
+    inset 0 1px 0 rgba(165, 180, 252, 0.08);
+  transition: border-color 0.3s ease;
+}
+
+.landing-card-swap-card:first-child {
+  border-color: rgba(165, 180, 252, 0.35);
+}
+
+[data-theme="dark"] .landing-card-swap-card {
+  background: linear-gradient(135deg, #1e293b 0%, #1a2234 50%, #1e293b 100%);
+  border-color: rgba(99, 102, 241, 0.25);
+}
+[data-theme="dark"] .landing-card-swap-card:first-child {
+  border-color: rgba(99, 102, 241, 0.45);
+}
+
+.landing-card-swap-wrapper-left .landing-card-swap-container {
+  transform: scaleX(-1);
+}
+.landing-card-swap-wrapper-left .landing-card-swap-card > * {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 768px) {
+  .landing-card-swap-container {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-card-swap-container {
+    transform: scale(0.7);
+  }
+}
+
+/* ── Timeline step animation ── */
+
+@keyframes timeline-glow {
+  0%   { left: -8%; opacity: 0; }
+  5%   { opacity: 1; }
+  17%  { left: 16.5%; }
+  50%  { left: 50%; }
+  83%  { left: 83.5%; }
+  95%  { opacity: 1; }
+  100% { left: 105%; opacity: 0; }
+}
+
+@keyframes timeline-bounce {
+  0%, 8%, 100% { transform: translateY(0) scale(1); }
+  3%  { transform: translateY(-8px) scale(1.07); }
+  6%  { transform: translateY(0) scale(1); }
+}
+
+.timeline-glow-dot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 6px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(99,102,241,0.8) 0%, rgba(129,140,248,0.4) 60%, transparent 100%);
+  box-shadow: 0 0 12px rgba(99,102,241,0.5);
+  animation: timeline-glow 6s ease-in-out infinite;
+}
+
+.timeline-step-bounce {
+  animation: timeline-bounce 6s ease-in-out infinite;
+}
+
+.timeline-step-bounce-1 { animation-delay: 1s; }
+.timeline-step-bounce-2 { animation-delay: 3s; }
+.timeline-step-bounce-3 { animation-delay: 5s; }
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
